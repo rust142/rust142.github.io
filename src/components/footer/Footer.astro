@@ -1,0 +1,40 @@
+---
+const footerSocial = [
+  {
+    url: '/email',
+    name: 'email'
+  },
+  {
+    url: '/twitter',
+    name: 'twitter'
+  },
+  {
+    url: '/linkedin',
+    name: 'linkedin'
+  },
+  {
+    url: '/instagram',
+    name: 'instagram'
+  },
+  {
+    url: '/facebook',
+    name: 'facebook'
+  },
+  {
+    url: '/thread',
+    name: 'thread'
+  }
+]
+---
+
+<div
+  class="p-6 w-full flex justify-center gap-6 text-[#192831] dark:text-white text-sm border-transparent bg-transparent"
+>
+  {
+    footerSocial.map((item) => (
+      <a href={item.url}>
+        <span>{item.name}</span>
+      </a>
+    ))
+  }
+</div>
