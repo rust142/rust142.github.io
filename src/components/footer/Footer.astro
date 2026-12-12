@@ -1,38 +1,13 @@
 ---
-const footerSocial = [
-  {
-    url: '/email',
-    name: 'email'
-  },
-  {
-    url: '/twitter',
-    name: 'twitter'
-  },
-  {
-    url: '/linkedin',
-    name: 'linkedin'
-  },
-  {
-    url: '/instagram',
-    name: 'instagram'
-  },
-  {
-    url: '/facebook',
-    name: 'facebook'
-  },
-  {
-    url: '/thread',
-    name: 'thread'
-  }
-]
+import { SOCIAL_LINKS } from '@/data/portfolio'
 ---
 
 <div
-  class="p-6 w-full flex justify-center gap-6 text-[#192831] dark:text-white text-sm border-transparent bg-transparent"
+  class="flex w-full flex-wrap justify-center gap-6 border-transparent bg-transparent p-6 text-sm text-[#192831] dark:text-white"
 >
   {
-    footerSocial.map((item) => (
-      <a href={item.url}>
+    SOCIAL_LINKS.map((item) => (
+      <a href={item.url} target="_blank" rel="noopener noreferrer">
         <span>{item.name}</span>
       </a>
     ))

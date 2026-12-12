@@ -10,6 +10,10 @@ export function navMenuLinks(): NavlinkMenuLink[] {
       url: '/about'
     },
     {
+      name: 'Resume',
+      url: '/resume'
+    },
+    {
       name: 'Projects',
       url: '/projects'
     },
@@ -17,9 +21,5 @@ export function navMenuLinks(): NavlinkMenuLink[] {
       name: 'Uses',
       url: '/uses'
     },
-    {
-      name: 'Photography',
-      url: '/photography'
-    }
   ]
 }

@@ -7,7 +7,7 @@ defineComponent({
 </script>
 
 <template>
-  <div class="px-3 py-2">
+  <div class="py-2">
     <slot />
   </div>
 </template>

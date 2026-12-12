@@ -19,11 +19,11 @@ defineComponent({
     enter="transition-opacity duration-500"
     enter-from="opacity-0"
     enter-to="opacity-100"
-    class="space-y-3"
+    class="relative z-50 space-y-3"
   >
     <header class="flex justify-center m-4">
       <nav
-        class="max-w-xl my-2 py-2 bg-[#192831] dark:bg-[#192831] flex flex-1 items-center justify-center absolute z-10 rounded-full shadow-lg"
+        class="max-w-xl my-2 px-3 py-2 bg-[#192831] dark:bg-[#192831] flex flex-1 items-center justify-center gap-2 fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-full shadow-lg"
         aria-label="Global"
       >
         <template v-for="navMenuLink in navMenuLinks()">

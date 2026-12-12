@@ -1,77 +1,71 @@
 ---
-import { Image } from 'astro:assets'
-
+import { PROFILE } from '@/data/portfolio'
 import Layout from '../../layouts/Layout.astro'
 
 import Introduction from './_components/Introduction.astro'
 import Title from './_components/Title.astro'
-
-import Fa6RegularNoteSticky from './_components/icons/Fa6RegularNoteSticky.astro'
-import MdiDot from './_components/icons/MdiDot.astro'
-import SimpleLineIconsCloudDownload from './_components/icons/SimpleLineIconsCloudDownload.astro'
 ---
 
-<Layout title="About">
+<Layout title={`About | ${PROFILE.name}`}>
   <main transition:animate="slide">
-    <div class="my-36 space-y-16">
-      <div class="space-y-8">
-        <Title>Create. Share. Repeat.</Title>
-        <div class="space-y-8">
-          <div class="flex gap-14">
-            <Image
-              src="https://avatars.githubusercontent.com/u/56282560?v=4"
-              class="rounded-xl"
-              loading="eager"
-              width="290"
-              height="290"
-              alt="profile"
-            />
+    <div class="my-20 space-y-12">
+      <section class="space-y-8">
+        <Title>About</Title>
+        <div class="flex flex-col gap-8 sm:flex-row sm:items-center">
+          <img
+            src={PROFILE.avatarUrl}
+            class="h-60 w-60 shrink-0 self-center rounded-xl object-cover object-[center_10%] sm:self-start"
+            loading="eager"
+            decoding="async"
+            width="240"
+            height="240"
+            alt="Agung Maulana"
+          />
+          <div class="space-y-4">
             <Introduction />
-          </div>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <h2 class="text-2xl font-semibold text-[#192831] dark:text-[#717175]">
-          Bio
-        </h2>
-        <div class="space-y-4">
-          <p class="text-base text-[#192831] dark:text-[#8F999E] leading-9">
-            This is made for journalists, podcast hosts, and event organizers to
-            copy-and-paste.
-          </p>
-          <div class="border-l-4 border-[#8F999E] pl-8">
-            <p
-              class="text-base text-[#192831] dark:text-[hsl(200,7%,59%)] leading-9"
-            >
-              Agung Maulana is a Indonesian programmer. He currently lives in
-              Tanah Abang, Jakarta Selatan. His lifelong appreciation for
-              building software and sharing knowledge led him to speak in over
-              110 conferences worldwide. His passion for open source put him on
-              the top 20 most active users on GitHub at age 22. Before moving to
-              the US, Zeno developed multiple applications, mentored startups,
-              and worked at major companies in Latin America, such as Globo and
-              Petrobras.
+            <p class="text-sm text-[#192831] dark:text-[#8F999E]">
+              {PROFILE.location} · {PROFILE.timezone}
+            </p>
+            <p class="text-sm text-[#192831] dark:text-white">
+              {PROFILE.availability}
             </p>
           </div>
         </div>
-        <div class="my-6 flex items-center">
-          <button
-            type="button"
-            class="py-2 px-3 items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent disabled:opacity-50 disabled:pointer-events-none inline-flex gap-3 bg-transparent hover:bg-[#212024] text-[#192831] dark:text-white"
-          >
-            <Fa6RegularNoteSticky />
-            Copy Bio
-          </button>
-          <MdiDot class="text-[#192831] dark:text-white" />
-          <button
-            class="py-2 px-3 items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent disabled:opacity-50 disabled:pointer-events-none inline-flex gap-3 bg-transparent hover:bg-[#212024] text-[#192831] dark:text-white"
-          >
-            <SimpleLineIconsCloudDownload />
-            Copy Headshot
-          </button>
-        </div>
-      </div>
+      </section>
+
+      <section class="space-y-6">
+        <h2 class="text-2xl font-semibold text-[#192831] dark:text-[#717175]">
+          What I do
+        </h2>
+        <ul class="divide-y divide-[#8F999E]/20 border-y border-[#8F999E]/20">
+          <li class="grid gap-y-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-center">
+            <h3 class="text-lg font-medium text-[#192831] dark:text-white">
+              Web development
+            </h3>
+            <p class="text-sm leading-6 text-[#8F999E]">
+              High-quality websites built to a professional standard.
+            </p>
+          </li>
+
+          <li class="grid gap-y-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-center">
+            <h3 class="text-lg font-medium text-[#192831] dark:text-white">
+              Mobile apps
+            </h3>
+            <p class="text-sm leading-6 text-[#8F999E]">
+              Apps developed for iOS and Android.
+            </p>
+          </li>
+
+          <li class="grid gap-y-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-center">
+            <h3 class="text-lg font-medium text-[#192831] dark:text-white">
+              Photography
+            </h3>
+            <p class="text-sm leading-6 text-[#8F999E]">
+              High-quality photography across a range of categories.
+            </p>
+          </li>
+        </ul>
+      </section>
     </div>
   </main>
 </Layout>

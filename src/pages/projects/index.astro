@@ -1,28 +1,428 @@
 ---
 import "@/styles/globals.css";
 import Layout from "../../layouts/Layout.astro";
+import { PROJECTS, PROFILE } from "@/data/portfolio";
+
+const initialPreview = PROJECTS.find((project) => project.gallery?.length);
+const initialPreviewImage = initialPreview?.gallery?.[0];
+const initialPreviewSrc = initialPreviewImage?.src ?? '/project-geeto.jpg';
+const initialPreviewAlt = initialPreviewImage?.alt ?? 'Geeto CLI terminal interface';
+const projectsWithDescriptions = PROJECTS.map((project) => {
+  const preview = project.description.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0]?.trim() ?? project.description;
+
+  return {
+    ...project,
+    projectLink: project.projectUrl ?? project.repoUrl,
+    preview,
+    additionalDescription: project.description.slice(preview.length).trim(),
+  };
+});
 ---
 
-<Layout title="About">
-  <main transition:animate="slide">
+<Layout title={`Projects | ${PROFILE.name}`}>
+  <main transition:animate="slide" class="my-20 space-y-12 pt-24 sm:pt-0">
     <div class="space-y-4">
       <h1 class="text-[2.9rem] font-bold text-[#192831] dark:text-[#717175]">
-        Work. Hobby. Open Source.
+        Projects
       </h1>
-      <div class="space-y-8">
-        <div class="space-y-1.5">
-          <p class="text-base text-[#192831] dark:text-[#8F999E]">
-            I'm obsessed with side projects and <span
-              class="font-semibold dark:font-normal text-black dark:text-white"
-              >building in public</span
-            >. Here you can navigate to <span
-              class="font-semibold dark:font-normal text-black dark:text-white"
-              >12 different</span
-            > websites, apps, and libraries I built. Some projects are still active,
-            others have been discontinued.
-          </p>
-        </div>
-      </div>
+      <p class="text-base leading-8 text-[#192831] dark:text-[#8F999E]">
+        Selected work across developer tooling, AI infrastructure, and data analysis.
+      </p>
     </div>
+
+    <section>
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          <button
+            type="button"
+            data-project-filter="all"
+            aria-pressed="true"
+            aria-controls="project-grid"
+            class="rounded-full px-4 py-2 text-sm font-semibold text-[#192831] transition-colors hover:bg-[#8F999E]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9FB9D0] dark:text-[#9FB9D0] dark:hover:bg-[#192831] aria-pressed:bg-[#192831] aria-pressed:text-white dark:aria-pressed:bg-[#344551] dark:aria-pressed:text-white"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-project-filter="Applications"
+            aria-pressed="false"
+            aria-controls="project-grid"
+            class="rounded-full px-4 py-2 text-sm font-semibold text-[#192831] transition-colors hover:bg-[#8F999E]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9FB9D0] dark:text-[#9FB9D0] dark:hover:bg-[#192831] aria-pressed:bg-[#192831] aria-pressed:text-white dark:aria-pressed:bg-[#344551] dark:aria-pressed:text-white"
+          >
+            Applications
+          </button>
+          <button
+            type="button"
+            data-project-filter="Web development"
+            aria-pressed="false"
+            aria-controls="project-grid"
+            class="rounded-full px-4 py-2 text-sm font-semibold text-[#192831] transition-colors hover:bg-[#8F999E]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9FB9D0] dark:text-[#9FB9D0] dark:hover:bg-[#192831] aria-pressed:bg-[#192831] aria-pressed:text-white dark:aria-pressed:bg-[#344551] dark:aria-pressed:text-white"
+          >
+            Web development
+          </button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-project-count>
+          Showing {PROJECTS.length} projects
+        </p>
+      </div>
+
+      <div
+        id="project-grid"
+        class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2"
+      >
+        {
+          projectsWithDescriptions.map((project) => (
+            <article data-project-card data-project-category={project.category} class="group min-w-0">
+              <button
+                type="button"
+                data-project-preview
+                data-preview-title={project.name}
+                data-preview-cover-src={project.cover?.src ?? ''}
+                data-preview-cover-alt={project.cover?.alt ?? `${project.name} cover`}
+                data-preview-images={JSON.stringify(project.gallery ?? [])}
+                aria-haspopup="dialog"
+                aria-label={`Preview ${project.name} cover`}
+                class="group/preview relative block w-full appearance-none overflow-hidden rounded-2xl border-0 bg-[#192831] p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9FB9D0]"
+              >
+                {project.cover ? (
+                  <img
+                    src={project.cover.src}
+                    alt={project.cover.alt ?? project.name}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover/preview:scale-[1.02] motion-reduce:transition-none"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    class="flex aspect-[4/3] flex-col items-center justify-center bg-[#192831] px-6 text-center"
+                  >
+                    <span class="text-2xl font-semibold text-[#9FB9D0]">{project.name}</span>
+                    <span class="mt-2 text-sm text-[#8F999E]">Cover coming soon</span>
+                  </span>
+                )}
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover/preview:bg-black/45 group-focus-visible/preview:bg-black/45 motion-reduce:transition-none"
+                >
+                  <span class="grid h-16 w-16 scale-95 place-items-center rounded-2xl bg-[#292929]/90 text-[#F3C84B] opacity-0 transition duration-300 group-hover/preview:scale-100 group-hover/preview:opacity-100 group-focus-visible/preview:scale-100 group-focus-visible/preview:opacity-100 motion-reduce:transition-none">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.25"
+                      aria-hidden="true"
+                      class="h-6 w-6"
+                    >
+                      <path d="M2.25 12s3.5-6.25 9.75-6.25 9.75 6.25 9.75 6.25-3.5 6.25-9.75 6.25S2.25 12 2.25 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+              <div class="mt-4 space-y-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h2 class="text-2xl font-semibold text-[#192831] dark:text-white">
+                    {
+                      project.projectLink ? (
+                        <a
+                          href={project.projectLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9FB9D0]"
+                        >
+                          {project.name}
+                        </a>
+                      ) : (
+                        project.name
+                      )
+                    }
+                  </h2>
+                  <p class="text-xs text-[#8F999E]">{project.period}</p>
+                </div>
+                <p class="text-xl text-[#8F999E]">{project.category}</p>
+                <p class="whitespace-pre-line pt-1 text-sm leading-6 text-[#8F999E]">
+                  {project.preview}
+                </p>
+                {project.additionalDescription ? (
+                  <details class="project-description mt-2 text-sm text-[#8F999E]">
+                    <summary class="flex w-fit cursor-pointer items-center gap-1.5 py-1 text-xs font-medium text-[#607F96] transition-colors hover:text-[#192831] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9FB9D0] dark:text-[#9FB9D0] dark:hover:text-white">
+                      <span class="description-more">Read more</span>
+                      <span class="description-less">Show less</span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        class="description-chevron h-3 w-3 transition-transform"
+                      >
+                        <path d="m4 6 4 4 4-4" />
+                      </svg>
+                    </summary>
+                    <p class="whitespace-pre-line pt-2 leading-6">{project.additionalDescription}</p>
+                  </details>
+                ) : null}
+                {project.stack?.length ? (
+                  <p class="pt-2 text-xs text-[#8F999E]">{project.stack.join(' · ')}</p>
+                ) : null}
+                {project.relatedTo || project.contributor ? (
+                  <p class="text-xs text-[#8F999E]">
+                    {project.relatedTo ? `Related to ${project.relatedTo}` : ''}
+                    {project.contributor ? ` · Contributor: ${project.contributor}` : ''}
+                  </p>
+                ) : null}
+              </div>
+            </article>
+          ))
+        }
+        <p
+          hidden
+          data-project-empty
+          class="col-span-full py-0 text-center text-base text-[#8F999E]"
+        >
+          No projects in this category yet.
+        </p>
+      </div>
+    </section>
   </main>
+
+  <dialog
+    data-project-preview-dialog
+    aria-labelledby="project-preview-title"
+    class="m-auto max-h-[92dvh] w-[min(92vw,72rem)] max-w-none overflow-visible border-0 bg-transparent p-0 text-white backdrop:bg-black/85"
+  >
+    <div class="relative rounded-2xl bg-[#192831] p-2 sm:p-3">
+      <h2 id="project-preview-title" data-preview-title class="sr-only">Project preview</h2>
+      <button
+        type="button"
+        data-preview-close
+        aria-label="Close project preview"
+        class="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-[#192831]/90 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <figure data-preview-surface class="relative m-0 aspect-[4/3] max-h-[82dvh] w-full touch-pan-y overflow-hidden rounded-xl bg-[#121C22]">
+        <img
+          data-preview-image
+          src={initialPreviewSrc}
+          alt={initialPreviewAlt}
+          draggable="false"
+          class="absolute inset-0 h-full w-full touch-pan-y select-none object-contain"
+        />
+        <div
+          data-preview-placeholder
+          hidden
+          class="absolute inset-0 grid place-items-center bg-[#192831] px-6 text-center"
+        >
+          <div>
+            <p data-preview-placeholder-title class="text-2xl font-semibold text-[#9FB9D0]"></p>
+            <p class="mt-2 text-sm text-[#8F999E]">Cover coming soon</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          data-preview-previous
+          hidden
+          aria-label="Previous project preview"
+          class="absolute left-4 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#192831]/90 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-preview-next
+          hidden
+          aria-label="Next project preview"
+          class="absolute right-4 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#192831]/90 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </figure>
+      <p data-preview-caption class="px-4 py-3 text-center text-sm text-[#D9E0E5]"></p>
+    </div>
+  </dialog>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const filters = document.querySelectorAll<HTMLButtonElement>('[data-project-filter]');
+      const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+      const emptyState = document.querySelector<HTMLElement>('[data-project-empty]');
+      const count = document.querySelector<HTMLElement>('[data-project-count]');
+
+      if (!filters.length || !cards.length || !emptyState || !count) return;
+
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          const category = button.dataset.projectFilter ?? 'all';
+          let visibleCount = 0;
+
+          filters.forEach((filter) => {
+            filter.setAttribute('aria-pressed', String(filter === button));
+          });
+
+          cards.forEach((card) => {
+            const visible = category === 'all' || card.dataset.projectCategory === category;
+            card.hidden = !visible;
+            if (visible) visibleCount += 1;
+          });
+
+          emptyState.hidden = visibleCount > 0;
+          count.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+        });
+      });
+
+      const previewTriggers = document.querySelectorAll<HTMLButtonElement>('[data-project-preview]');
+      const previewDialog = document.querySelector<HTMLDialogElement>('[data-project-preview-dialog]');
+      const previewImage = previewDialog?.querySelector<HTMLImageElement>('[data-preview-image]');
+      const previewPlaceholder = previewDialog?.querySelector<HTMLElement>('[data-preview-placeholder]');
+      const previewPlaceholderTitle = previewDialog?.querySelector<HTMLElement>('[data-preview-placeholder-title]');
+      const previewSurface = previewDialog?.querySelector<HTMLElement>('[data-preview-surface]');
+      const previewTitle = previewDialog?.querySelector<HTMLElement>('[data-preview-title]');
+      const previewCaption = previewDialog?.querySelector<HTMLElement>('[data-preview-caption]');
+      const closeButton = previewDialog?.querySelector<HTMLButtonElement>('[data-preview-close]');
+      const previousButton = previewDialog?.querySelector<HTMLButtonElement>('[data-preview-previous]');
+      const nextButton = previewDialog?.querySelector<HTMLButtonElement>('[data-preview-next]');
+
+      if (
+        !previewDialog ||
+        !previewImage ||
+        !previewPlaceholder ||
+        !previewPlaceholderTitle ||
+        !previewSurface ||
+        !previewTitle ||
+        !previewCaption ||
+        !closeButton ||
+        !previousButton ||
+        !nextButton ||
+        !previewTriggers.length
+      ) return;
+
+      const previews = Array.from(previewTriggers, (trigger) => ({
+        title: trigger.dataset.previewTitle ?? '',
+        cover: trigger.dataset.previewCoverSrc
+          ? {
+              src: trigger.dataset.previewCoverSrc,
+              alt: trigger.dataset.previewCoverAlt ?? `${trigger.dataset.previewTitle ?? ''} cover`,
+            }
+          : null,
+        images: JSON.parse(trigger.dataset.previewImages ?? '[]') as { src: string; alt?: string }[],
+      }));
+      let activeProject = 0;
+      let activeSlide = 0;
+      let swipeStart: { x: number; y: number } | null = null;
+
+      const showPreview = (projectIndex: number, imageIndex = 0) => {
+        const preview = previews[projectIndex];
+        if (!preview) return;
+
+        activeProject = projectIndex;
+        const slideCount = preview.images.length + 1;
+        activeSlide = (imageIndex + slideCount) % slideCount;
+        const isCover = activeSlide === 0;
+        const image = isCover ? preview.cover : preview.images[activeSlide - 1];
+        previewImage.hidden = !image;
+        previewPlaceholder.hidden = Boolean(image);
+        if (image) {
+          previewImage.src = image.src;
+          previewImage.alt = image.alt ?? `${preview.title} project image`;
+        } else {
+          previewImage.removeAttribute('src');
+          previewImage.alt = '';
+          previewPlaceholderTitle.textContent = preview.title;
+        }
+
+        const canNavigate = slideCount > 1;
+        previousButton.hidden = !canNavigate;
+        nextButton.hidden = !canNavigate;
+        const imageLabel = image
+          ? isCover
+            ? 'Cover'
+            : `Image ${activeSlide}`
+          : 'Cover coming soon';
+        previewTitle.textContent = preview.title;
+        previewCaption.textContent = `${preview.title} · ${imageLabel}${canNavigate ? ` · ${activeSlide + 1} / ${slideCount}` : ''}`;
+        if (!previewDialog.open) previewDialog.showModal();
+      };
+
+      const navigatePreview = (offset: number) => {
+        if (previews[activeProject]?.images.length) {
+          showPreview(activeProject, activeSlide + offset);
+        }
+      };
+
+      previewTriggers.forEach((trigger, index) => {
+        trigger.addEventListener('click', () => showPreview(index));
+      });
+      closeButton.addEventListener('click', () => previewDialog.close());
+      previousButton.addEventListener('click', () => navigatePreview(-1));
+      nextButton.addEventListener('click', () => navigatePreview(1));
+      previewDialog.addEventListener('click', (event) => {
+        if (event.target === previewDialog) previewDialog.close();
+      });
+      previewDialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' && previews[activeProject]?.images.length) {
+          event.preventDefault();
+          navigatePreview(-1);
+        } else if (event.key === 'ArrowRight' && previews[activeProject]?.images.length) {
+          event.preventDefault();
+          navigatePreview(1);
+        }
+      });
+      previewSurface.addEventListener('pointerdown', (event) => {
+        if (event.target instanceof Element && event.target.closest('button')) return;
+        if (!previews[activeProject]?.images.length) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        swipeStart = { x: event.clientX, y: event.clientY };
+        previewSurface.setPointerCapture(event.pointerId);
+      });
+      previewSurface.addEventListener('pointerup', (event) => {
+        if (!swipeStart) return;
+        const deltaX = event.clientX - swipeStart.x;
+        const deltaY = event.clientY - swipeStart.y;
+        swipeStart = null;
+        if (Math.abs(deltaX) < 56 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+        navigatePreview(deltaX < 0 ? 1 : -1);
+      });
+      previewSurface.addEventListener('pointercancel', () => {
+        swipeStart = null;
+      });
+    });
+  </script>
 </Layout>
+
+<style>
+  [data-preview-image][hidden],
+  [data-preview-placeholder][hidden],
+  [data-preview-previous][hidden],
+  [data-preview-next][hidden] {
+    display: none;
+  }
+
+  .project-description > summary {
+    list-style: none;
+  }
+
+  .project-description > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .description-less,
+  .project-description[open] .description-more {
+    display: none;
+  }
+
+  .project-description[open] .description-less {
+    display: inline;
+  }
+
+  .project-description[open] .description-chevron {
+    transform: rotate(180deg);
+  }
+</style>
