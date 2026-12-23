@@ -85,7 +85,7 @@ body {
     box-shadow: none;
   }
 
-  .site-nav-links {
+  .site-nav.site-nav .site-nav-links {
     display: none;
   }
 
