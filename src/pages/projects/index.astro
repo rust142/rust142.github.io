@@ -20,9 +20,9 @@ const projectsWithDescriptions = PROJECTS.map((project) => {
 ---
 
 <Layout title={`Projects | ${PROFILE.name}`}>
-  <main transition:animate="slide" class="my-20 space-y-12 pt-24 sm:pt-0">
+  <main transition:animate="slide" class="responsive-page my-20 space-y-12 pt-24 sm:pt-0">
     <div class="space-y-4">
-      <h1 class="text-[2.9rem] font-bold text-[#192831] dark:text-[#717175]">
+      <h1 class="text-4xl font-bold text-[#192831] dark:text-[#717175] md:text-[2.65rem] lg:text-[2.9rem]">
         Projects
       </h1>
       <p class="text-base leading-8 text-[#192831] dark:text-[#8F999E]">
@@ -68,7 +68,7 @@ const projectsWithDescriptions = PROJECTS.map((project) => {
 
       <div
         id="project-grid"
-        class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2"
+        class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2"
       >
         {
           projectsWithDescriptions.map((project) => (

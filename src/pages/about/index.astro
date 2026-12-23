@@ -7,14 +7,14 @@ import Title from './_components/Title.astro'
 ---
 
 <Layout title={`About | ${PROFILE.name}`}>
-  <main transition:animate="slide">
+  <main transition:animate="slide" class="responsive-page">
     <div class="my-20 space-y-12">
       <section class="space-y-8">
         <Title>About</Title>
-        <div class="flex flex-col gap-8 sm:flex-row sm:items-center">
+        <div class="flex flex-col gap-8 md:flex-row md:items-center">
           <img
             src={PROFILE.avatarUrl}
-            class="h-60 w-60 shrink-0 self-center rounded-xl object-cover object-[center_10%] sm:self-start"
+            class="h-48 w-48 shrink-0 self-center rounded-xl object-cover object-[center_10%] sm:h-52 sm:w-52 md:self-start lg:h-60 lg:w-60"
             loading="eager"
             decoding="async"
             width="240"
@@ -38,7 +38,7 @@ import Title from './_components/Title.astro'
           What I do
         </h2>
         <ul class="divide-y divide-[#8F999E]/20 border-y border-[#8F999E]/20">
-          <li class="grid gap-y-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-center">
+          <li class="grid gap-y-1 py-5 md:grid-cols-[12rem_1fr] md:items-center">
             <h3 class="text-lg font-medium text-[#192831] dark:text-white">
               Web development
             </h3>
@@ -47,7 +47,7 @@ import Title from './_components/Title.astro'
             </p>
           </li>
 
-          <li class="grid gap-y-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-center">
+          <li class="grid gap-y-1 py-5 md:grid-cols-[12rem_1fr] md:items-center">
             <h3 class="text-lg font-medium text-[#192831] dark:text-white">
               Mobile apps
             </h3>
@@ -56,7 +56,7 @@ import Title from './_components/Title.astro'
             </p>
           </li>
 
-          <li class="grid gap-y-1 py-5 sm:grid-cols-[12rem_1fr] sm:items-center">
+          <li class="grid gap-y-1 py-5 md:grid-cols-[12rem_1fr] md:items-center">
             <h3 class="text-lg font-medium text-[#192831] dark:text-white">
               Photography
             </h3>

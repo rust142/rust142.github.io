@@ -5,10 +5,10 @@ import { PROFILE, USES_SECTIONS } from "@/data/portfolio";
 ---
 
 <Layout title={`Uses | ${PROFILE.name}`}>
-  <main transition:animate="slide">
+  <main transition:animate="slide" class="responsive-page">
     <div class="my-20 space-y-10">
       <div class="space-y-4">
-        <h1 class="text-[2.9rem] font-bold text-[#717175]">
+        <h1 class="text-4xl font-bold text-[#717175] md:text-[2.65rem] lg:text-[2.9rem]">
           Uses
         </h1>
         <p class="text-base leading-8 text-[#8F999E]">
@@ -25,7 +25,7 @@ import { PROFILE, USES_SECTIONS } from "@/data/portfolio";
               </h2>
               <dl class="divide-y divide-[#8F999E]/30">
                 {section.items.map((item) => (
-                  <div class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                  <div class="grid gap-1 py-3 md:grid-cols-[11rem_1fr] md:gap-4">
                     <dt class="text-sm text-[#8F999E]">{item.label}</dt>
                     <dd class="text-base text-[#192831] dark:text-white">{item.value}</dd>
                   </div>

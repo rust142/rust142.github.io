@@ -55,7 +55,7 @@ function setTheme(theme: string) {
 </script>
 
 <template>
-  <div class="fixed top-6 right-9 mt-1">
+  <div class="site-theme-toggle fixed top-6 right-9 z-50 mt-1">
     <Menu as="div" class="relative inline-block text-left">
       <div>
         <MenuButton

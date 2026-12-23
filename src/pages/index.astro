@@ -8,8 +8,8 @@ import { PROFILE } from '@/data/portfolio'
 ---
 
 <Layout title={`${PROFILE.name} | ${PROFILE.role}`}>
-  <main transition:animate="slide" class="flex h-full items-center">
-    <div class="flex flex-col items-center gap-10 sm:flex-row sm:items-center md:gap-24">
+  <main transition:animate="slide" class="home-main flex h-full items-center">
+    <div class="flex flex-col items-center gap-8 sm:gap-10 lg:flex-row lg:gap-24">
       <div class="w-full min-w-0 flex-1">
         <Hero />
       </div>
@@ -20,7 +20,7 @@ import { PROFILE } from '@/data/portfolio'
         height="240"
         loading="eager"
         decoding="async"
-        class="h-60 w-60 shrink-0 rounded-full bg-[#192831] object-cover object-[center_10%]"
+        class="h-40 w-40 shrink-0 rounded-full bg-[#192831] object-cover object-[center_10%] sm:h-48 sm:w-48 lg:h-60 lg:w-60"
       />
     </div>
   </main>
